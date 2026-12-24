@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- Added demo animations to the Marketplace page.
+
 ## 0.1.1
 
 - DroidCapture is now open source under the MIT license.

@@ -4,6 +4,8 @@ Take screenshots and record the screen of your Android phone from VS Code. Files
 
 DroidCapture works with a physical phone through Android Debug Bridge (ADB). It does not mirror or control the phone, and needs no app on it. Emulators are not listed.
 
+![DroidCapture in VS Code: connect a phone, take a screenshot, see it in capture history](docs/demo-desktop.gif)
+
 ## Requirements
 
 - VS Code 1.90 or later
@@ -38,6 +40,8 @@ First enable developer options: open **Settings > About phone** and tap **Build 
 ## Use it
 
 Open DroidCapture from the Activity Bar and select a phone. A phone is selected for you when only one is connected.
+
+![Recording the phone screen from the DroidCapture sidebar](docs/demo-phone.gif)
 
 - **Take Screenshot** saves a file such as `Downloads/DroidCapture/Screenshot_2026-12-23_13-45-20.png`.
 - **Start Recording** shows a timer in the sidebar and in the status bar. Click either stop control to save `Recording_….mp4` in the same folder.
