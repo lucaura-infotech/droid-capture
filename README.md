@@ -122,7 +122,9 @@ Press `F5` in VS Code to run the extension in a new window.
 
 Checked over USB on one phone, a vivo I2508 with Android 17, from Windows 11: detection, screenshots, stopping a recording by hand, the 3-minute limit, recovery after a shutdown, and losing the ADB process while recording.
 
-Not checked on hardware yet: Wi-Fi connections, physically unplugging the phone while recording, other phones and Android versions, macOS and Linux. The automated tests use a scripted ADB.
+Checked over Wi-Fi on the same phone and computer: pairing and connecting with **Connect with Wi-Fi (no cable)**, then taking a screenshot.
+
+Not checked on hardware yet: recording over Wi-Fi, physically unplugging the phone while recording, other phones and Android versions, macOS and Linux. The automated tests use a scripted ADB.
 
 ## License
 

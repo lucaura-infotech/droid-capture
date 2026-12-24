@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- Documentation: the README now says Wi-Fi pairing, connecting and screenshots were checked on a real phone.
+
 ## 0.2.0
 
 - New: **Connect Phone with Wi-Fi**. When no phone is connected, the sidebar offers a step-by-step way to pair and connect over Wireless debugging by entering the phone's IP address, pairing port, pairing code and connection port. Also available from the Command Palette.

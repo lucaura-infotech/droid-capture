@@ -2,7 +2,7 @@
   "name": "droidcapture",
   "displayName": "DroidCapture",
   "description": "Capture screenshots and screen recordings from a physical Android device without leaving VS Code.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "publisher": "lucaura-infotech",
   "license": "MIT",
   "repository": {
