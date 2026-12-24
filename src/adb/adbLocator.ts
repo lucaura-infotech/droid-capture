@@ -23,7 +23,18 @@ const defaultEnvironment: LocatorEnvironment = {
   },
 };
 
-export const ADB_MISSING_MESSAGE = 'Android Debug Bridge (ADB) was not found. Install Android SDK Platform-Tools, or set the path to ADB in settings.';
+const INSTALL_HINTS: Partial<Record<NodeJS.Platform, string>> = {
+  win32: 'Quick install: run "winget install Google.PlatformTools" in a terminal, then restart VS Code.',
+  darwin: 'Quick install: run "brew install --cask android-platform-tools" in a terminal, then restart VS Code.',
+  linux: 'Quick install: run "sudo apt install adb" (or your distribution\'s equivalent), then restart VS Code.',
+};
+
+export function adbMissingMessage(platform: NodeJS.Platform = process.platform): string {
+  const hint = INSTALL_HINTS[platform];
+  return `Android Debug Bridge (ADB) was not found. Install Android SDK Platform-Tools, or set the path to ADB in settings.${hint ? ` ${hint}` : ''}`;
+}
+
+export const ADB_MISSING_MESSAGE = adbMissingMessage();
 
 /**
  * Finds the ADB executable and returns an absolute path. Resolving it here, instead of letting
@@ -58,7 +69,7 @@ export async function locateAdb(configured: string, host: LocatorEnvironment = d
       return candidate;
     }
   }
-  throw new DroidCaptureError('ADB_NOT_FOUND', ADB_MISSING_MESSAGE);
+  throw new DroidCaptureError('ADB_NOT_FOUND', adbMissingMessage(host.platform));
 }
 
 function searchDirectories(host: LocatorEnvironment, p: path.PlatformPath): string[] {

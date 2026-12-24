@@ -3,6 +3,7 @@
 ## 0.1.2
 
 - Added demo animations to the Marketplace page.
+- When ADB is missing, the message now includes a one-line install command for your system.
 
 ## 0.1.1
 

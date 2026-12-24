@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { AdbManager, isValidDeviceId } from '../../src/adb/adbManager';
-import { locateAdb, type LocatorEnvironment } from '../../src/adb/adbLocator';
+import { adbMissingMessage, locateAdb, type LocatorEnvironment } from '../../src/adb/adbLocator';
 import { assertUsable, parseDevices, resolveSelection } from '../../src/adb/deviceDetector';
 import { getConnectionType, parseMdnsServices } from '../../src/adb/wirelessService';
 import { createHarness } from '../helpers/harness';
@@ -109,6 +109,13 @@ test('locates ADB on each platform', async () => {
   await assert.rejects(locateAdb('adb', environment('linux', { PATH: '/a' })), { code: 'ADB_NOT_FOUND' });
   await assert.rejects(locateAdb('./adb', environment('linux', {}, './adb')), { code: 'ADB_NOT_FOUND' });
   await assert.rejects(locateAdb('C:\\adb.bat', environment('win32', {}, 'C:\\adb.bat')), { code: 'ADB_NOT_FOUND' });
+});
+
+test('explains how to install ADB on each platform', () => {
+  assert.match(adbMissingMessage('win32'), /winget install Google\.PlatformTools/);
+  assert.match(adbMissingMessage('darwin'), /brew install/);
+  assert.match(adbMissingMessage('linux'), /apt install adb/);
+  assert.doesNotMatch(adbMissingMessage('freebsd'), /Quick install/);
 });
 
 test('reports a missing or wrong executable, and times out', async () => {
