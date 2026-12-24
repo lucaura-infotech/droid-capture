@@ -1,0 +1,176 @@
+{
+  "name": "droidcapture",
+  "displayName": "DroidCapture",
+  "description": "Capture screenshots and screen recordings from a physical Android device without leaving VS Code.",
+  "version": "0.1.1",
+  "publisher": "lucaura-infotech",
+  "license": "MIT",
+  "icon": "resources/icons/droidcapture.png",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "android",
+    "adb",
+    "screenshot",
+    "screen recording",
+    "mobile"
+  ],
+  "main": "./out/extension.js",
+  "extensionKind": [
+    "workspace"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "capabilities": {
+    "virtualWorkspaces": true,
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "The capture folder set by an untrusted workspace is ignored.",
+      "restrictedConfigurations": [
+        "droidCapture.captureFolder"
+      ]
+    }
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "droidcapture",
+          "title": "DroidCapture",
+          "icon": "resources/icons/activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "droidcapture": [
+        {
+          "type": "webview",
+          "id": "droidCapture.dashboard",
+          "name": "Device Capture",
+          "icon": "resources/icons/activity.svg"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "droidCapture.refreshDevices",
+        "category": "DroidCapture",
+        "title": "Refresh Devices",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "droidCapture.selectDevice",
+        "category": "DroidCapture",
+        "title": "Select Device"
+      },
+      {
+        "command": "droidCapture.takeScreenshot",
+        "category": "DroidCapture",
+        "title": "Take Screenshot",
+        "icon": "$(device-camera)"
+      },
+      {
+        "command": "droidCapture.startRecording",
+        "category": "DroidCapture",
+        "title": "Start Recording",
+        "icon": "$(record)",
+        "enablement": "!droidCapture.recordingActive"
+      },
+      {
+        "command": "droidCapture.stopRecording",
+        "category": "DroidCapture",
+        "title": "Stop Recording",
+        "icon": "$(debug-stop)",
+        "enablement": "droidCapture.recordingActive"
+      },
+      {
+        "command": "droidCapture.openCapturesFolder",
+        "category": "DroidCapture",
+        "title": "Open Captures Folder",
+        "icon": "$(folder-opened)"
+      },
+      {
+        "command": "droidCapture.openSettings",
+        "category": "DroidCapture",
+        "title": "Open Settings",
+        "icon": "$(gear)"
+      },
+      {
+        "command": "droidCapture.showLog",
+        "category": "DroidCapture",
+        "title": "Show Log"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "droidCapture.takeScreenshot",
+        "key": "ctrl+k alt+s",
+        "mac": "cmd+k alt+s"
+      },
+      {
+        "command": "droidCapture.startRecording",
+        "key": "ctrl+k alt+r",
+        "mac": "cmd+k alt+r",
+        "when": "!droidCapture.recordingActive"
+      },
+      {
+        "command": "droidCapture.stopRecording",
+        "key": "ctrl+k alt+r",
+        "mac": "cmd+k alt+r",
+        "when": "droidCapture.recordingActive"
+      }
+    ],
+    "configuration": {
+      "title": "DroidCapture",
+      "properties": {
+        "droidCapture.adbPath": {
+          "type": "string",
+          "default": "adb",
+          "scope": "machine",
+          "order": 1,
+          "markdownDescription": "ADB executable to use: `adb` to look it up automatically (PATH, `ANDROID_HOME`, then the default SDK locations), or an absolute path to the executable or its `platform-tools` folder. For security this cannot be set by a workspace."
+        },
+        "droidCapture.captureFolder": {
+          "type": "string",
+          "default": "",
+          "scope": "window",
+          "order": 2,
+          "markdownDescription": "Folder where captures are saved. Leave empty for `DroidCapture` in your Downloads folder. Use a full path such as `D:/Captures` or `~/Pictures/Phone` for another place, or a relative path such as `captures` to save inside the open project. The folder is created when needed."
+        },
+        "droidCapture.recordingBitRate": {
+          "type": "integer",
+          "default": 8000000,
+          "minimum": 100000,
+          "maximum": 200000000,
+          "scope": "window",
+          "order": 3,
+          "markdownDescription": "Video bitrate for recordings, in bits per second. `8000000` is 8 Mbps, about 60 MB per minute."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "clean": "node scripts/clean.js",
+    "copy-assets": "node scripts/copy-assets.js",
+    "compile": "npm run copy-assets && tsc -p ./",
+    "watch": "npm run copy-assets && tsc -watch -p ./",
+    "compile-tests": "tsc -p tsconfig.test.json",
+    "test": "npm run compile-tests && node --test \"out-test/test/unit/*.test.js\"",
+    "test:integration": "npm run compile && npm run compile-tests && node out-test/test/integration/runTest.js",
+    "vscode:prepublish": "npm run clean && npm run compile",
+    "package": "vsce package --no-dependencies --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/vscode": "^1.90.0",
+    "@vscode/codicons": "^0.0.46-24",
+    "@vscode/test-electron": "^4.0.0",
+    "@vscode/vsce": "^4.1.1",
+    "typescript": "^5.9.3"
+  }
+}
