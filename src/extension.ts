@@ -6,6 +6,7 @@ import { DeviceDetector } from './adb/deviceDetector';
 import { MAX_DURATION_SECONDS, RecordingService } from './adb/recordingService';
 import { ScreenshotService } from './adb/screenshotService';
 import type { CommandContext } from './commands/context';
+import { connectWirelessly } from './commands/wirelessCommand';
 import { pickDevice, refreshDevices, STATUS_LABELS } from './commands/deviceCommand';
 import { openCapturesFolder, runCaptureAction } from './commands/historyCommand';
 import { RecordingRecovery, startRecording, stopRecording } from './commands/recordingCommand';
@@ -69,7 +70,7 @@ export async function activate(extension: vscode.ExtensionContext): Promise<void
 
   const notifier = new Notifier(logger, updateDashboard);
   const context: CommandContext = {
-    logger, detector, recordings, pending, storage, history, notifier, settings, updateDashboard, refreshHistory,
+    logger, adb, detector, recordings, pending, storage, history, notifier, settings, updateDashboard, refreshHistory,
     screenshots: new ScreenshotService(adb, storage),
   };
   const screenshot = new ScreenshotCommand(context);
@@ -116,6 +117,7 @@ export async function activate(extension: vscode.ExtensionContext): Promise<void
       await detector.refresh();
       await pickDevice(context);
     },
+    'droidCapture.connectWireless': () => connectWirelessly(context),
     'droidCapture.takeScreenshot': () => screenshot.execute(),
     'droidCapture.startRecording': () => startRecording(context),
     'droidCapture.stopRecording': () => stopRecording(context),
@@ -129,6 +131,7 @@ export async function activate(extension: vscode.ExtensionContext): Promise<void
     switch (message.type) {
       case 'ready': return updateDashboard();
       case 'refreshDevices':
+      case 'connectWireless':
       case 'takeScreenshot':
       case 'startRecording':
       case 'stopRecording':

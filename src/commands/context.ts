@@ -1,4 +1,5 @@
 import type { Logger } from '../utils/errorHandler';
+import type { AdbManager } from '../adb/adbManager';
 import type { DeviceDetector } from '../adb/deviceDetector';
 import type { RecordingService } from '../adb/recordingService';
 import type { ScreenshotService } from '../adb/screenshotService';
@@ -11,6 +12,7 @@ import type { Settings } from '../services/settings';
 /** The services that commands work with. Assembled once in extension.ts. */
 export interface CommandContext {
   readonly logger: Logger;
+  readonly adb: AdbManager;
   readonly detector: DeviceDetector;
   readonly screenshots: ScreenshotService;
   readonly recordings: RecordingService;

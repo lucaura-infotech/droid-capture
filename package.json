@@ -2,7 +2,7 @@
   "name": "droidcapture",
   "displayName": "DroidCapture",
   "description": "Capture screenshots and screen recordings from a physical Android device without leaving VS Code.",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "publisher": "lucaura-infotech",
   "license": "MIT",
   "repository": {
@@ -66,6 +66,11 @@
         "category": "DroidCapture",
         "title": "Refresh Devices",
         "icon": "$(refresh)"
+      },
+      {
+        "command": "droidCapture.connectWireless",
+        "category": "DroidCapture",
+        "title": "Connect Phone with Wi-Fi"
       },
       {
         "command": "droidCapture.selectDevice",

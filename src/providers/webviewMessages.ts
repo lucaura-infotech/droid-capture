@@ -1,5 +1,5 @@
 const SIMPLE = [
-  'ready', 'refreshDevices', 'takeScreenshot', 'startRecording', 'stopRecording', 'refreshHistory', 'openCapturesFolder',
+  'ready', 'refreshDevices', 'connectWireless', 'takeScreenshot', 'startRecording', 'stopRecording', 'refreshHistory', 'openCapturesFolder',
   'openWorkspace', 'installGuide', 'showLog', 'dismissNotice', 'editCaptureFolder', 'editAdbPath', 'editBitRate', 'openSettings',
 ] as const;
 const CAPTURE = ['openCapture', 'revealCapture', 'copyCapture', 'deleteCapture'] as const;

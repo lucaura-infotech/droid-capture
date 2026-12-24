@@ -32,7 +32,8 @@ First enable developer options: open **Settings > About phone** and tap **Build 
    ```
    adb pair 192.168.1.20:37123
    ```
-4. If the phone does not appear by itself, connect to the address on the main Wireless debugging screen. Its port differs from the pairing port:
+4. Or skip the terminal: when no phone is connected, click **Connect with Wi-Fi (no cable)** in the sidebar (or run **DroidCapture: Connect Phone with Wi-Fi**) and enter the IP address, pairing port, pairing code and connection port from the phone.
+5. If the phone does not appear by itself, connect to the address on the main Wireless debugging screen. Its port differs from the pairing port:
    ```
    adb connect 192.168.1.20:41234
    ```

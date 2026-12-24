@@ -1,7 +1,8 @@
 # Changelog
 
-## 0.1.2
+## 0.2.0
 
+- New: **Connect Phone with Wi-Fi**. When no phone is connected, the sidebar offers a step-by-step way to pair and connect over Wireless debugging by entering the phone's IP address, pairing port, pairing code and connection port. Also available from the Command Palette.
 - Added demo animations to the Marketplace page.
 - When ADB is missing, the message now includes a one-line install command for your system.
 

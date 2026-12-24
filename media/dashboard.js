@@ -68,7 +68,8 @@
         el('ol', {},
           el('li', {}, 'Turn on USB debugging in the phone’s Developer options.'),
           el('li', {}, 'Connect the phone by USB, or connect it with Wireless debugging.'),
-          el('li', {}, 'Accept the prompt on the phone.')));
+          el('li', {}, 'Accept the prompt on the phone.')),
+        el('div', { class: 'links' }, link('Connect with Wi-Fi (no cable)', 'connectWireless')));
     }
     const cards = devices.map((device) => {
       const wifi = device.connection === 'wifi';
